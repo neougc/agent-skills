@@ -1,0 +1,7 @@
+.env
+brand.md
+assets/products/*
+assets/refs/*
+!assets/**/.gitkeep
+logs/*.jsonl
+.DS_Store
