@@ -1,0 +1,11 @@
+{
+  "name": "neougc",
+  "owner": { "name": "NeoUGC", "url": "https://neougc.com" },
+  "plugins": [
+    {
+      "name": "neougc",
+      "source": "./",
+      "description": "Plan and price AI UGC video ads on NeoUGC from Claude Code or Cursor."
+    }
+  ]
+}
