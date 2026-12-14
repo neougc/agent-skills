@@ -14,5 +14,6 @@ If the user pastes this repo's URL and asks you to set it up:
    for now:
    - "Give me ad ideas for my product" (ad-formula-finder)
    - "How much would a 3-scene video on Seedance cost?" (price-check)
+   - "Clone this ad for my product" (clone-video-ad; needs an API key and `ffmpeg`)
 
 If `doctor.sh` fails, report which check failed and the fix it printed.

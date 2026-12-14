@@ -5,3 +5,7 @@ assets/refs/*
 !assets/**/.gitkeep
 logs/*.jsonl
 .DS_Store
+outputs/
+frames/
+clone-state.json
+clone-brief.md

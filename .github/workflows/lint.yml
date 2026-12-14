@@ -13,9 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Skill front matter
-        run: ./scripts/check-skills.sh
-      - name: No hardcoded prices
-        run: ./scripts/check-no-prices.sh
+      - name: Skills and prices
+        run: ./.github/check.sh
       - name: Plugin manifests are valid JSON
         run: jq empty .claude-plugin/plugin.json .claude-plugin/marketplace.json

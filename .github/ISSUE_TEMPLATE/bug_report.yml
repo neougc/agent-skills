@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in the skill or its API steps did not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste an API key. Replace it with `neo_...`.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: The top version in `CHANGELOG.md`
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, Cursor, Other]
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Step of SKILL.md where it went wrong
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: status
+    attributes:
+      label: HTTP status or error text, if any

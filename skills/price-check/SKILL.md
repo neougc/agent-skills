@@ -61,13 +61,14 @@ skill. Ask the user rather than picking a model for them.
 
 ## Showing the quote
 
-Show credits and USD together, plus what drove the number (model, scenes,
-seconds per clip, resolution). NeoUGC sells credits at 100 per US dollar.
+Show credits and USD together, as the reply gives them, plus what drove the
+number (model, scenes, seconds per clip, resolution). Do not convert between
+the two yourself.
 When the user is choosing, run one quote per option and put them side by side,
 for example a 480p draft against the 720p final, or two models.
 
 Get an explicit yes before any paid call. A yes to the concept or the script is
 not a yes to the spend.
 
-Failed or silent clips are refunded to the user's balance automatically, so a
-failed render does not need a manual refund request.
+The refund rules for failed or silent clips are at neougc.com/refunds. Do not
+promise a refund amount; quote what the job's own response says.

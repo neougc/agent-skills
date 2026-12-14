@@ -1,7 +1,7 @@
 {
   "name": "neougc",
-  "description": "Plan and price AI UGC video ads on NeoUGC from Claude Code or Cursor. Search proven ad formulas, adapt one to your product, and get a server-side credit quote before anything is spent.",
-  "version": "0.1.0",
+  "description": "Plan, price and clone AI UGC video ads on NeoUGC from Claude Code or Cursor. Search proven ad formulas, remake a source ad for your product, and approve a server-side quote before anything is spent.",
+  "version": "0.2.0",
   "author": { "name": "NeoUGC", "url": "https://neougc.com" },
   "homepage": "https://github.com/neougc/agent-skills",
   "repository": "https://github.com/neougc/agent-skills",

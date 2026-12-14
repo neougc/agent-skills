@@ -32,4 +32,7 @@ if command -v curl >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
   fi
 fi
 
+command -v ffmpeg >/dev/null 2>&1 && ok "ffmpeg found" \
+  || printf '  note  ffmpeg missing: needed only by clone-video-ad\n'
+
 exit $fail

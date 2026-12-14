@@ -1,13 +1,14 @@
 # NeoUGC agent skills
 
-This repo lets an agent plan and price AI UGC ads on NeoUGC (neougc.com).
+This repo lets an agent plan, price and remake AI UGC ads on NeoUGC (neougc.com).
 Skills live in `skills/`. Read the one that matches the ask before acting.
 
 ## Rules for every session
 
-- Prices come only from `GET /api/agent-skills/quote`, called in this session.
-  Never state a credit or dollar cost from memory, from an earlier session, or
-  from a log file. The quote is free, so there is never a reason to skip it.
+- Prices come only from a live quote called in this session: the project quote
+  inside a clone run, `GET /api/agent-skills/quote` otherwise. Never state a
+  credit or dollar cost from memory, from an earlier session, or from a log
+  file. Quoting is free, so there is never a reason to skip it.
 - Get an explicit yes to the quoted spend before any paid call. Approving an
   idea or a script is not approving a spend.
 - When a video has speech, the exact spoken line is approved on its own before
@@ -30,6 +31,8 @@ Base URL: `NEOUGC_BASE_URL` from `.env`, default `https://neougc.com`.
 | `GET /api/agent-skills/templates` | none | ad-formula-finder |
 | `GET /api/agent-skills/quote` | none | price-check |
 
-Generating video needs a NeoUGC API key, which the platform does not issue yet.
-Until it does, finish with a ready brief and a quote, and point the user to
-https://neougc.com to run it.
+Rendering a clone needs the user's NeoUGC API key in `.env`
+(`NEOUGC_API_KEY`); the `clone-video-ad` skill and
+`skills/clone-video-ad/references/api.md` hold those routes. The key works on the clone routes
+only. For an ad that is not a clone of a source video, finish with a ready
+brief and a quote, and point the user to https://neougc.com to run it.

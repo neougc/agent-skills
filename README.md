@@ -1,14 +1,37 @@
-# NeoUGC agent skills
+<p align="center">
+  <a href="https://neougc.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/neougc-logo-dark-bg.svg">
+    <img src="assets/neougc-logo-light-bg.svg" width="460" alt="NeoUGC Agent Skills">
+  </picture></a>
+</p>
 
-Plan and price AI UGC video ads on [NeoUGC](https://neougc.com) from Claude
-Code or Cursor. Describe your product, get a proven ad formula adapted to it,
-and see the exact credit cost before anything is spent.
+<h3 align="center">Plan, price and clone AI UGC video ads, with an agent that asks before it spends.</h3>
 
-This is an early release. The two skills here are free and need no account or
-API key. Skills that generate video from your editor will follow once NeoUGC
-issues API keys.
+<p align="center">
+  <a href="#a-sample-ad"><strong>Sample</strong></a> &nbsp;&bull;&nbsp;
+  <a href="#quickstart"><strong>Quickstart</strong></a> &nbsp;&bull;&nbsp;
+  <a href="#how-it-works"><strong>How it works</strong></a>
+</p>
 
-## Install
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-black.svg"></a>
+  <img alt="Works with Claude Code and Cursor" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor-black.svg">
+</p>
+
+| Skill | Ask it | Needs a key |
+|---|---|---|
+| [clone-video-ad](skills/clone-video-ad/SKILL.md) | "Clone this ad for my product" | yes, to render |
+| [ad-formula-finder](skills/ad-formula-finder/SKILL.md) | "Give me ad ideas for my cold brew" | no |
+| [price-check](skills/price-check/SKILL.md) | "What would 3 scenes on Kling cost?" | no |
+
+## A sample ad
+
+<p align="center">
+  <a href="assets/sample-ad.mp4"><img src="assets/sample-ad.webp" width="900" alt="A scrolling storyboard of the eight shots on the left with the spoken words highlighted, the finished serum ad on the right with captions, and a timeline below"></a>
+  <br><em>The storyboard on the left, the ad on the right. Click for the full 29 seconds with sound.</em>
+</p>
+
+## Quickstart
 
 In Claude Code or Cursor, open an empty folder and paste:
 
@@ -16,58 +39,52 @@ In Claude Code or Cursor, open an empty folder and paste:
 https://github.com/neougc/agent-skills set this up for me
 ```
 
-The agent clones the repo and runs `./scripts/doctor.sh`, which checks for
-`curl` and `jq` and that NeoUGC answers.
-
-Or as a Claude Code plugin:
+Or install it as a Claude Code plugin:
 
 ```text
 /plugin marketplace add neougc/agent-skills
 /plugin install neougc@neougc
 ```
 
-You need macOS, Linux, or WSL/Git Bash on Windows, with `curl` and `jq`.
-
-## Skills
-
-| Skill | Ask it | What it does |
-| --- | --- | --- |
-| [ad-formula-finder](skills/ad-formula-finder/SKILL.md) | "Give me ad ideas for my cold brew" | Searches NeoUGC's ad formulas and director blueprints, then adapts the best match to your product with the hook, beats, camera notes and script |
-| [price-check](skills/price-check/SKILL.md) | "What would 3 scenes on Kling cost? And a 480p draft?" | Gets the exact credit and USD price from NeoUGC's servers, side by side when you are comparing options |
-
-## How pricing works
-
-NeoUGC sells credits at 100 per US dollar. There is no price list in this repo.
-Every number an agent shows you comes from NeoUGC's quote endpoint, called in
-the same session, and the agent asks for your yes before any paid step. Prices
-follow the upstream video and image models, so a copied number would go out of
-date; CI fails if one is added to a skill file.
-
-## Brand notes
-
-Copy `brand.template.md` to `brand.md` and fill in your product, audience,
-provable selling points and words to avoid. Agents read it before asking you
-questions. `brand.md` is gitignored.
-
-## Run it on NeoUGC
-
-Take the brief and model the agent gives you to
-[neougc.com](https://neougc.com) to render it. NeoUGC has 14 native-audio video
-models, 12 ad formats, 18 script languages, and refunds failed or silent clips
-automatically.
-
-## Contributing
-
-Each skill is a folder in `skills/` with a `SKILL.md`. Before opening a PR, run:
+The two free skills need only `curl` and `jq`. To clone ads you also need `ffmpeg`, a speech recognizer such as `faster-whisper`, and an API key from [neougc.com](https://neougc.com) (Settings, Security & Data, API keys). Put the key in `.env` yourself, not in the chat:
 
 ```bash
-./scripts/check-skills.sh
-./scripts/check-no-prices.sh
+echo 'NEOUGC_API_KEY=neo_...' >> .env
+./skills/clone-video-ad/scripts/check-neougc-env.sh
 ```
 
-## License
+Then ask your agent:
 
-MIT. See [LICENSE](LICENSE).
+```text
+Clone this ad for my product: https://example.com/winning-ad.mp4
+Product: a vitamin C serum, fragrance free, travel size. Spoken language: English.
+```
 
-Claude and Claude Code are Anthropic products and Cursor is Anysphere's. This
-pack is made by NeoUGC and is not affiliated with either.
+To skip the usual questions, copy `brand.template.md` to `brand.md` and fill it in.
+
+## How it works
+
+**Read the source** → **you approve the script** → **you approve each charge** → **render** → **transcript check**
+
+- **Nothing is spent without a yes.** Analysis and launch are approved separately, and the launch carries the exact figure you saw.
+- **The result is checked.** The finished video is transcribed and compared with your script, shot by shot.
+- **Your key stays yours.** It lives in `.env`, is never printed, and only works on the clone routes.
+
+Only adapt ads you own or have permission to use. Sources must be 90 seconds and 50 MB or less. Full procedure: [SKILL.md](skills/clone-video-ad/SKILL.md) · [API reference](skills/clone-video-ad/references/api.md) · [Security](.github/SECURITY.md)
+
+## Watch it live
+
+A local viewer shows the approval gates, every shot's status and what has been charged.
+
+![NeoUGC Studio viewer replaying a sample run: approval gates on the left, shot list and charge bars on the right](assets/studio-demo.gif)
+
+*A replay of sample data, not real prices.*
+
+```bash
+python3 skills/clone-video-ad/scripts/studio.py <projectId> --frames frames --open   # a real project
+python3 skills/clone-video-ad/scripts/studio.py --demo --open                        # the sample above
+```
+
+---
+
+MIT [License](LICENSE). Claude and Claude Code are products of Anthropic; this independent skill pack is not affiliated with or endorsed by Anthropic.

@@ -5,7 +5,7 @@
     {
       "name": "neougc",
       "source": "./",
-      "description": "Plan and price AI UGC video ads on NeoUGC from Claude Code or Cursor."
+      "description": "Plan, price and clone AI UGC video ads on NeoUGC from Claude Code or Cursor."
     }
   ]
 }

@@ -1,8 +1,0 @@
----
-description: NeoUGC ad planning and pricing rules
-alwaysApply: true
----
-
-Follow CLAUDE.md at the repo root. Skills are in skills/<name>/SKILL.md; read
-the matching one before acting. Never quote a NeoUGC price from memory: call
-GET /api/agent-skills/quote and get the user's yes before any paid call.
