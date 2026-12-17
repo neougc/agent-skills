@@ -258,6 +258,7 @@ function animate(){
 }
 
 async function tick(){
+  // Same-origin request to the local viewer server on 127.0.0.1 (studio.py); the page contacts no other host.
   try{const r=await fetch("/api/state"+(at!==null?"?at="+encodeURIComponent(at):"")); render(await r.json());}catch(e){}
 }
 tick();

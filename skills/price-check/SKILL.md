@@ -70,5 +70,5 @@ for example a 480p draft against the 720p final, or two models.
 Get an explicit yes before any paid call. A yes to the concept or the script is
 not a yes to the spend.
 
-The refund rules for failed or silent clips are at neougc.com/refunds. Do not
+The refund rules for failed or silent clips are at [neougc.com/refunds](https://neougc.com/refunds). Do not
 promise a refund amount; quote what the job's own response says.

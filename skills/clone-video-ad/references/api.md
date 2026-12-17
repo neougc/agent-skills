@@ -2,7 +2,7 @@
 
 Base URL `https://neougc.com`. Every call sends `Authorization: Bearer $NEOUGC_API_KEY`.
 The key lives in `.env` at the project root. Never print it, paste it into chat, or write it
-into any other file. Check it with `scripts/check-neougc-env.sh` in this skill's folder.
+into any other file. `scripts/check-neougc-env.sh` in this skill's folder checks, offline, that a key is set.
 
 ```bash
 set -a; . ./.env; set +a
@@ -12,6 +12,16 @@ H="Authorization: Bearer $NEOUGC_API_KEY"
 A key only works on the clone routes below. Any other `/api/*` path answers `403`. A bad,
 expired or revoked key answers `401 Invalid API key.`, and then the user must create a new key
 (Settings, Security & Data, API keys). `429` carries `Retry-After`: wait that long.
+
+## Check the key
+
+Free. Answers `200` with the balance when the key works, `401` when it does not.
+
+```bash
+curl -s -H "$H" "https://neougc.com/api/rea/projects?lite=1"
+```
+
+`credits` in the reply is the account balance.
 
 ## Free, no key
 

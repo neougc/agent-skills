@@ -23,17 +23,19 @@ this file is. Run the scripts from the user's project folder, so they read its `
 
 The render runs on the user's own NeoUGC account through an API key.
 
-1. The user creates a key at neougc.com: Settings, Security & Data, API keys. Creating one needs
+1. The user creates a key at [neougc.com](https://neougc.com): Settings, Security & Data, API keys. Creating one needs
    their authenticator code, or an emailed code if they have no two-step verification.
 2. They add `NEOUGC_API_KEY=neo_...` to `.env` in the project folder.
-3. Run `scripts/check-neougc-env.sh`. It never prints the key.
+3. Run `scripts/check-neougc-env.sh`. It only checks, offline, that a key in the right format is set, and never prints it.
+4. Check the key with the server and read the balance: the "Check the key" call in `references/api.md`.
+   A `401` means the key is wrong or revoked.
 
 Ask the user to put the key into `.env` themselves, never into the chat. If a key is pasted into
 a chat anyway, tell them to revoke it and create a new one. Never write the key anywhere but
 `.env`, and never echo it.
 
 Without a key the skill still does steps 1 to 6 and writes the brief; the user then renders in
-neougc.com/remake with that brief.
+[neougc.com/remake](https://neougc.com/remake) with that brief.
 
 ## Read order
 
@@ -155,7 +157,7 @@ approved script (`local-analysis.md`, last section). Report:
 
 To fix drift, edit that shot's line or prompt and get a fresh quote. Before asking for approval,
 tell the user that launching again renders **every** shot again and charges the whole quote, and
-offer neougc.com/remake as the other place to work on it.
+offer [neougc.com/remake](https://neougc.com/remake) as the other place to work on it.
 
 ### 9. Deliver
 

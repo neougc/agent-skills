@@ -97,3 +97,5 @@ which model they want.
 
 When the user is happy with the brief, offer a price with the price-check
 skill. Do not state or guess a credit cost yourself.
+
+Formulas come from [NeoUGC](https://neougc.com).

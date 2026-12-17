@@ -31,6 +31,21 @@ def load_key():
     return key
 
 
+def check_base(base):
+    """The key is sent to this host, so only NeoUGC itself or a local test server is allowed."""
+    try:
+        u = urlparse(base)
+        ok = u.path in ("", "/") and not u.query and u.username is None and (
+            (u.scheme == "https" and u.hostname == "neougc.com" and u.port in (None, 443))
+            or (u.scheme == "http" and u.hostname in ("127.0.0.1", "localhost") and (u.port or 0) >= 0))
+    except ValueError:
+        ok = False
+    if not ok:
+        sys.exit("refusing --base %s: the API key is only sent to https://neougc.com, "
+                 "or to http://127.0.0.1 and http://localhost for local tests" % base)
+    return base.rstrip("/")
+
+
 def api_get(base, key, path):
     req = urllib.request.Request(base + path, headers={"Authorization": "Bearer " + key})
     try:
@@ -345,6 +360,7 @@ def main():
             ap.error("give a project id, or use --demo")
         if not key:
             sys.exit("NEOUGC_API_KEY is not set (see check-neougc-env.sh next to this script)")
+        a.base = check_base(a.base)
         if a.tui:
             try:
                 sys.exit(run_tui(a.base, key, a.project))

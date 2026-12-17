@@ -4,7 +4,7 @@ Thanks for helping. Issues and pull requests are welcome.
 
 ## Before you open an issue
 
-- Run `skills/clone-video-ad/scripts/check-neougc-env.sh` if the problem involves the key or the API.
+- Run `skills/clone-video-ad/scripts/check-neougc-env.sh` if the problem involves the key. It checks the format offline; the "Check the key" call in `references/api.md` asks the server.
 - Say which agent you use (Claude Code or Cursor), the version (top of `CHANGELOG.md`), and the step
   of `SKILL.md` where it went wrong.
 - Never paste an API key. Replace it with `neo_...`.

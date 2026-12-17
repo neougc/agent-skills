@@ -2,6 +2,12 @@
 
 User-visible changes only. Internal decisions belong in `notes/`.
 
+## v0.2.1
+
+- `check-neougc-env.sh` is now an offline format check and makes no network request. The server check is a documented call in the API reference.
+- The studio viewer sends the API key only to `https://neougc.com` or to a local test server, and refuses any other `--base`.
+- The plugin homepage now points to neougc.com, and the skills link to it.
+
 ## v0.2.0
 
 - Added two free skills that need no key: `ad-formula-finder` and `price-check`.
