@@ -85,6 +85,18 @@ python3 skills/clone-video-ad/scripts/studio.py <projectId> --frames frames --op
 python3 skills/clone-video-ad/scripts/studio.py --demo --open                        # the sample above
 ```
 
+## Open Benchmark Datasets & MCP Registries
+
+Companion CC BY 4.0 datasets (15 native-audio AI video model unit economics + 7-platform AI disclosure & C2PA policy matrix) and verified MCP listings:
+
+- **CERN Zenodo (DOI):** [10.5281/zenodo.25620380](https://zenodo.org/records/25620380)
+- **Figshare (DOI):** [10.6084/m9.figshare.35493256](https://figshare.com/articles/dataset/AI_UGC_Video_Model_Pricing_7-Platform_AI_Disclosure_C2PA_Policy_Matrix_December_2026_/35493256)
+- **Hugging Face Hub:** [neougc/ai-ugc-video-ad-pricing-and-c2pa-policy-2026](https://huggingface.co/datasets/neougc/ai-ugc-video-ad-pricing-and-c2pa-policy-2026)
+- **Kaggle Datasets:** [neougc/ai-ugc-video-pricing-and-c2pa-policy-dec-2026](https://www.kaggle.com/datasets/neougc/ai-ugc-video-pricing-and-c2pa-policy-dec-2026)
+- **MCP Registries:** [Official MCP Registry (`com.neougc/neougc-mcp`)](https://registry.modelcontextprotocol.io/v0.1/servers/com.neougc%2Fneougc-mcp/versions/latest) · [Glama](https://glama.ai/mcp/connectors/com.neougc/neougc-mcp) · [TensorBlock](https://www.tensorblock.co/mcp/servers/neougc-com-mcp-05d6be13)
+- **Free Browser-Local Video & Ad QA Tools (Zero Upload):** [neougc.com/tools](https://neougc.com/tools) · [MCP Docs](https://neougc.com/mcp)
+
+
 ---
 
 MIT [License](LICENSE). Claude and Claude Code are products of Anthropic; this independent skill pack is not affiliated with or endorsed by Anthropic.
