@@ -62,6 +62,22 @@ Product: a vitamin C serum, fragrance free, travel size. Spoken language: Englis
 
 To skip the usual questions, copy `brand.template.md` to `brand.md` and fill it in.
 
+## Offline CLI tools (zero API key, Python stdlib only)
+
+Three standalone command-line utilities run 100% locally with zero network calls, zero third-party packages, and zero API keys:
+
+| Script | What it does | Example |
+|---|---|---|
+| [scripts/txt_to_srt.py](scripts/txt_to_srt.py) | Converts plain spoken script text (EN/CJK) into timed `.srt` or `.vtt` subtitles | `python3 scripts/txt_to_srt.py script.txt -o captions.srt` |
+| [scripts/script_pacing.py](scripts/script_pacing.py) | Estimates spoken duration, validates the 3-second hook gate, and splits scripts into 6-second scene beats | `python3 scripts/script_pacing.py script.txt --json` |
+| [scripts/safe_zone_check.py](scripts/safe_zone_check.py) | Checks 1080x1920 overlay/caption coordinates against TikTok, Reels, Shorts, and Universal UI safe zones | `python3 scripts/safe_zone_check.py --platform tiktok --x 100 --y 600 --width 760 --height 180` |
+
+Run the full offline test suite locally:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## How it works
 
 **Read the source** → **you approve the script** → **you approve each charge** → **render** → **transcript check**
@@ -70,7 +86,7 @@ To skip the usual questions, copy `brand.template.md` to `brand.md` and fill it 
 - **The result is checked.** The finished video is transcribed and compared with your script, shot by shot.
 - **Your key stays yours.** It lives in `.env`, is never printed, and only works on the clone routes.
 
-Only adapt ads you own or have permission to use. Sources must be 90 seconds and 50 MB or less. Full procedure: [SKILL.md](skills/clone-video-ad/SKILL.md) · [API reference](skills/clone-video-ad/references/api.md) · [Security](.github/SECURITY.md)
+Only adapt ads you own or have permission to use. Sources must be 90 seconds and 50 MB or less. Full procedure: [SKILL.md](skills/clone-video-ad/SKILL.md) · [API reference](skills/clone-video-ad/references/api.md) · [Security](SECURITY.md)
 
 ## Watch it live
 
